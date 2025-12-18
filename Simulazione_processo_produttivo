@@ -7,12 +7,13 @@ import random as rd
                                                                                                     #Generatore numeri casuali
 
 class App(Tk):
-
+    
     def __init__(self):                                                                             #Costruttore della classe 
-   
+        
         super().__init__()                                                                          #Iniziallizzazione dell superclasse Tkinter
 
         #======================= Text ===========================#
+        
 
         def testo_insert(text):                                                                     #Inserisce il testo
             self.testo.config(state="normal")
@@ -30,7 +31,7 @@ class App(Tk):
             self.testo.config(state="disabled")
 
             
-
+        
         def avvio_report():                                                                         #Funzione per l'avvio del report
 
             # Widget Testo
@@ -162,7 +163,7 @@ class App(Tk):
                 capacita = rd.randint(50,400)
             else:
                 veicoli = [x for x in self.vars.keys()]
-                capacita = {v:rd.randint(20,100) for v in veicoli}
+                capacita = {v:rd.randint(10,100) for v in veicoli}
 
             return capacita
 
@@ -325,12 +326,24 @@ class App(Tk):
             testo_insert(f"\n\n{indice}.1 Numero totale di veicoli da produrre: {complessivo} unita'")
             testo_insert(f"\n\n{indice}.2 Numero totale di veicoli prodotti in giornata: {limite} unita'")
             testo_insert(f"\n\n{indice}.3 Numero totale di veicoli rimanenti da produrre nei prossimi giorni: {non_prod} unita'")
-            if non_prod > 0 and self.ordered_var:
-                while 
-                if giorni != 1:
-                    testo_insert(f"\n\n{indice+1}. Giorni necessari per il compimento della attuale attivita': {giorni} giorni")
+            if non_prod > 0:
+                capacity = 0
+                giorni = 1
+                
+                if not self.ordered_var.get():
+                    tot = [i for i in max.values()]
+                    for i in range(len(tot)):                        
+                        capacity += tot[i]
                 else:
-                    testo_insert(f"\n\n{indice+1}. Giorni necessari per il compimento della attuale attivita': {giorni} giorno")
+                    capacity = max
+                while non_prod > 0:
+                    non_prod-=capacity
+                    giorni+=1
+                if giorni != 1:
+                    testo_insert(f"\n\n{indice+1}. Giorni necessari per il compimento dell' attuale attivita': {giorni} giorni")
+                else:
+                    testo_insert(f"\n\n{indice+1}. Giorni necessari per il compimento dell' attuale attivita': {giorni} giorno")
+                    
             
             return quantita                                                        
 
@@ -405,7 +418,7 @@ class App(Tk):
         self.frame_body = Frame(self)                                                                   #Creazione dello spazio per l'inserimento dei Widget Text e dei grafici Matplotlib
         self.frame_body.pack(fill="y")
 
-        self.testo = Text(self.frame_body,state="disabled",width=80,height=46,font=("Arial",12),borderwidth=1,relief="solid")        #Widget Text
+        self.testo = Text(self.frame_body,state="disabled",width=80,height=48,font=("Arial",11),borderwidth=1,relief="solid")        #Widget Text
         self.testo.pack(side="left")
         self.grafico = Frame(self.frame_body,width=600,height=700)                                     #Creazione dello spazio per l'inserimento dei grafici Matplotlib
         self.grafico.pack(side="right",padx=20)
